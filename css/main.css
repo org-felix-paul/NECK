@@ -155,6 +155,20 @@ button, label, select, .canvas-element {
     display: none;
 }
 
+/* Link zum Unterstützen: Herz, auf breiten Fenstern mit Text */
+.support {
+    border: 1.5px solid #ff8fa3;
+    text-decoration: none;
+}
+.support .bi {
+    color: #ff8fa3;
+}
+@media (min-width: 1200px) {
+    #fileMenu .support span {
+        display: inline;
+    }
+}
+
 /* ---------- Trainingseinstellungen ---------- */
 
 #navbarsExample07XL {
