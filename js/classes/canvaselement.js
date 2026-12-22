@@ -80,7 +80,7 @@ class CanvasElement {
             });
         });
 
-        ['mouseup','touchend'].forEach(type => { // erstelle für mouseup und touchend den gleichen EventListener
+        ['mouseup','touchend','touchcancel'].forEach(type => { // erstelle für mouseup und touchend den gleichen EventListener
             window.addEventListener(type,() => {
                 if (this.dragging) {
                     this.dragging = false;

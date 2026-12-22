@@ -134,5 +134,7 @@ async function printSortedNetwork(layers, layersizes, biggestLayerSize) {
     //TODO:  sortierung seitlich passt aber es löscht nicht die unnötigen neuronen korrekt wenn diese vorher verbunden waren
     const leftBorderSize = await moveMatrix() + 200; //rightPositionOfMatrix + 100 //Abstand nach rechts
     await moveNeurons(layers, layersizes, biggestLayerSize, leftBorderSize)
-    moveOutputs();    
+    moveOutputs();
+    await pause(320); // warte bis alles visuell verschoben ist
+    zoomFit();
 }

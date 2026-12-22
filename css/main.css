@@ -2,121 +2,250 @@
     font-family: Inter;
     src: url("../fonts/Inter/Inter-VariableFont_wght.ttf") format("truetype");
     font-weight: 1 999;
+    font-display: swap;
 }
 
-@media (max-width: 768px) {
-    .container {
-        max-width: 90vw;
-    }
+:root {
+    --node: #264653;
+    --bar-height: 52px;
+    --border: #dee2e6;
+    --muted: #6c757d;
+    --surface: #fff;
+    --surface-2: #f4f6f8;
+    --shadow: 0 2px 12px rgba(16, 24, 40, .14);
+}
+
+/* ---------- Grundlayout ---------- */
+
+html {
+    height: 100%;
 }
 
 body {
+    display: flex;
+    flex-direction: column;
+    height: 100vh;
+    height: 100dvh;
     min-width: 300px;
-    max-height: 100vh;
-    max-width: 100vw;
+    margin: 0;
     overflow: hidden;
+    overscroll-behavior: none;
+    font-size: 14px;
+    -webkit-text-size-adjust: 100%;
 }
 
-.NavBut{
-    font-size: 20px;
-}
- 
-.TopText{
-    color: white;
-    font-size: 12px;
+button, label, select, .canvas-element {
+    -webkit-tap-highlight-color: transparent;
 }
 
-.TopSlide{
-    accent-color: #00d4ff;
-}
-
-.canvas-control {
-    z-index: 150;
-}
-
-.side-output-t{
-    border: 1px solid;
-}
-
-.side-output-tr{
-    border: 1px solid;
-}
-
-.side-output-td{
-    border: 1px solid;
-}
-
-.hidden-link:not(:hover) {
-    color: inherit;
-    text-decoration: inherit;
-}
-.hidden-link {
-    transition: color .2s;
-}
-
-html {
-    scroll-behavior: smooth;
-}
-
-.icon-link {
-    display: inline-flex;
-    align-items: center;
-}
-.icon-link > .bi {
-    margin-top: .125rem;
-    margin-left: .125rem;
-    transition: transform .2s ease-in-out;
-    fill: currentColor;
-}
-.icon-link:hover > .bi {
-    transform: translate(.25rem);
+#top-bar button, #toolbar button, .canvas-control button {
+    touch-action: manipulation;
 }
 
 #wrapper {
+    position: relative;
     display: flex;
+    flex: 1;
+    min-height: 0;
 }
 
 #canvas-wrapper {
-    width: calc(100% - 2*225px);
-    transition: all .2s ease-in-out;
-}
-
-#wrapper.sideBarHidden #canvas-wrapper{
-    width: calc(100% - 225px);
-}
-
-#toolbar {
-    width: 225px;
-}
-
-#sideBar {
-    padding: 1rem;
-    border-left: 2px solid black;
-    width: 225px;
-    overflow: auto;
-    transition: all .2s ease-in-out;
-}
-
-.sideBarHidden #sideBar{
-    width: 0;
-    padding: 0;
-}
-
-.topBarHidden *{
-    visibility: hidden;
+    position: relative;
+    flex: 1;
+    min-width: 0;
     overflow: hidden;
 }
 
-.expertModeHidden *{
+#sideBar {
+    width: 200px;
+    padding: 12px;
+    overflow: auto;
+    background-color: var(--surface);
+    border-left: 1px solid var(--border);
+}
+
+#sideBar h5 {
+    margin-bottom: 10px;
+    font-size: 15px;
+}
+
+.sideBarHidden #sideBar {
     display: none;
 }
+
+#backdrop {
+    display: none;
+}
+
+/* ---------- Kopfleiste ---------- */
+
+#top-bar {
+    position: relative;
+    z-index: 400;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    min-height: var(--bar-height);
+    padding: 0 max(12px, env(safe-area-inset-right)) 0 max(12px, env(safe-area-inset-left));
+    padding-top: env(safe-area-inset-top);
+    color: #fff;
+    background-color: var(--bs-primary);
+}
+
+.brand {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    color: #fff;
+    font-weight: 800;
+    text-decoration: none;
+}
+.brand:hover {
+    color: #fff;
+}
+
+.bar-group {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+}
+
+.bar-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    min-width: 38px;
+    height: 38px;
+    padding: 0 9px;
+    border: 0;
+    border-radius: 8px;
+    color: inherit;
+    font-size: 13px;
+    white-space: nowrap;
+    background: transparent;
+    cursor: pointer;
+}
+.bar-btn .bi {
+    font-size: 18px;
+    line-height: 1;
+}
+.bar-btn.active {
+    background-color: rgba(255, 255, 255, .22);
+}
+@media (hover: hover) {
+    .bar-btn:hover {
+        background-color: rgba(255, 255, 255, .14);
+    }
+}
+
+#roundNumber {
+    width: 58px;
+    height: 32px;
+    border: 0;
+    border-radius: 8px;
+    text-align: center;
+}
+
+#fileMenu {
+    display: flex;
+    gap: 4px;
+}
+#fileMenu span, .menu-toggle {
+    display: none;
+}
+
+/* ---------- Trainingseinstellungen ---------- */
+
+#navbarsExample07XL {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 10px 32px;
+    padding: 12px 16px;
+    overflow: auto;
+    font-size: 13px;
+    background-color: var(--surface-2);
+    border-bottom: 1px solid var(--border);
+}
+
+#navbarsExample07XL.topBarHidden {
+    display: none;
+}
+
+#navbarsExample07XL > div,
+#heatFactor-inner {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.field {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+}
+
+.field select, .field input {
+    width: 170px;
+    height: 32px;
+    padding: 0 8px;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    background-color: var(--surface);
+}
+
+.range {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+.range input {
+    flex: 1;
+    min-width: 0;
+    height: 24px;
+    accent-color: var(--bs-primary);
+}
+.range output {
+    min-width: 34px;
+    text-align: right;
+    font-variant-numeric: tabular-nums;
+}
+
+.current {
+    color: var(--muted);
+    font-size: 12px;
+}
+.current > div {
+    display: inline;
+}
+
+#eigeneFunktionContainer:empty {
+    display: none;
+}
+
+#eigeneFunktionInneres {
+    display: grid;
+    gap: 6px;
+}
+
+textarea {
+    width: 100%;
+    padding: 8px;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+}
+
+/* ---------- Zeichenfläche ---------- */
 
 #canvas {
     position: relative;
     width: 100%;
     height: 100%;
-    overflow: scroll;
-    transition: all .2s;
+    overflow: auto;
+    overscroll-behavior: none;
+    transform-origin: 0 0;
+    touch-action: pan-x pan-y; /* Zoomen mit zwei Fingern übernimmt js/ui.js */
 }
 
 #canvas-background {
@@ -128,10 +257,200 @@ html {
     background-size: 15px 15px;
 }
 
+.canvas-control {
+    position: absolute;
+    z-index: 150;
+}
+
+#currentRound {
+    top: 8px;
+    right: 8px;
+    padding: 3px 10px;
+    border-radius: 99px;
+    color: var(--muted);
+    font-size: 12px;
+    background-color: rgba(255, 255, 255, .88);
+    box-shadow: 0 0 0 1px var(--border);
+    pointer-events: none;
+}
+
+#zoomControls, #colorLegend {
+    bottom: 10px;
+    display: flex;
+    align-items: center;
+    height: 38px;
+    overflow: hidden;
+    border-radius: 10px;
+    background-color: var(--surface);
+    box-shadow: var(--shadow);
+}
+
+#zoomControls {
+    right: 10px;
+}
+#zoomControls button {
+    width: 38px;
+    height: 100%;
+    border: 0;
+    color: var(--bs-primary);
+    font-size: 13px;
+    font-weight: 600;
+    background: transparent;
+}
+#zoomControls .bi {
+    font-size: 16px;
+}
+@media (hover: hover) {
+    #zoomControls button:hover {
+        background-color: var(--surface-2);
+    }
+}
+
+#colorLegend {
+    left: 10px;
+    gap: 4px;
+    padding: 0 6px;
+}
+#colorLegend input {
+    width: 34px;
+    border: 0;
+    padding: 0;
+    text-align: center;
+    font-size: 12px;
+    background: transparent;
+}
+#farb {
+    width: 80px;
+    height: 12px;
+    border-radius: 99px;
+    background: linear-gradient(90deg, rgb(255,0,0), rgb(0,255,0));
+}
+
+/* ---------- Kompaktes Layout: Handy und Tablet ----------
+   Die Bedingung muss zu compactLayout in js/functions.js passen. */
+
+@media (max-width: 991.98px), (max-height: 500px) {
+    :root {
+        --bar-height: 48px;
+    }
+
+    #top-bar {
+        gap: 6px;
+        padding-left: max(8px, env(safe-area-inset-left));
+        padding-right: max(4px, env(safe-area-inset-right));
+    }
+    .bar-group {
+        gap: 2px;
+    }
+    .bar-btn {
+        padding: 0;
+    }
+    .bar-btn span, .brand img {
+        display: none;
+    }
+
+    /* Schubladen liegen über der Zeichenfläche */
+    #backdrop.visible {
+        display: block;
+        position: absolute;
+        z-index: 200;
+        inset: 0;
+        background-color: rgba(16, 24, 40, .35);
+    }
+
+    #navbarsExample07XL {
+        position: absolute;
+        z-index: 300;
+        top: calc(var(--bar-height) + env(safe-area-inset-top));
+        left: 0;
+        right: 0;
+        max-height: calc(100% - var(--bar-height) - 80px);
+        grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+        gap: 14px 32px;
+        padding: 16px;
+        border-radius: 0 0 16px 16px;
+        background-color: var(--surface);
+        box-shadow: var(--shadow);
+    }
+    #sideBar {
+        position: absolute;
+        z-index: 300;
+        top: 0;
+        right: 0;
+        bottom: 0;
+        width: min(260px, 80vw);
+        box-shadow: var(--shadow);
+    }
+
+    .menu-toggle {
+        display: inline-flex;
+    }
+    #fileMenu {
+        display: none;
+        position: absolute;
+        top: calc(100% + 6px);
+        right: 8px;
+        flex-direction: column;
+        min-width: 210px;
+        padding: 6px;
+        border-radius: 12px;
+        color: #212529;
+        background-color: var(--surface);
+        box-shadow: var(--shadow);
+    }
+    #fileMenu.open {
+        display: flex;
+    }
+    #fileMenu .bar-btn {
+        justify-content: flex-start;
+        gap: 12px;
+        height: 44px;
+        padding: 0 12px;
+        font-size: 15px;
+    }
+    #fileMenu .bar-btn span {
+        display: inline;
+    }
+}
+
+@media (max-width: 359.98px) {
+    .brand {
+        display: none;
+    }
+    #farb {
+        width: 36px;
+    }
+}
+
+/* Touch: Felder groß genug, damit der Browser beim Antippen nicht in die Seite zoomt */
+@media (pointer: coarse) {
+    #navbarsExample07XL {
+        font-size: 14px;
+    }
+    #roundNumber, .field select, .field input, #expertPanel input, #expertPanel textarea, #eigeneFunktionInneres textarea, #sideBar select {
+        font-size: 16px;
+    }
+    .field select, .field input, #sideBar select {
+        height: 40px;
+    }
+    .range input {
+        height: 32px;
+    }
+}
+
+/* ---------- Bausteine auf der Zeichenfläche ---------- */
+
 .canvas-element {
     z-index: 100;
     position: absolute;
     transition: all .2s ease-in-out;
+    user-select: none;
+    -webkit-user-select: none;
+}
+
+.canvas-element input {
+    user-select: text;
+    -webkit-user-select: text;
 }
 
 [data-active-tool="move"] .canvas-element.draggable{
@@ -148,7 +467,6 @@ html {
     cursor: pointer;
 }
 
-
 .line{
     z-index: 50;
     border-radius: 100vw;
@@ -158,6 +476,18 @@ html {
     cursor: pointer;
 }
 
+/* Linien sind nur 3px breit: vergrößere beim Löschen die Fläche, die man treffen kann */
+[data-active-tool="delete"] .line::after {
+    content: "";
+    position: absolute;
+    inset: -5px 0;
+}
+@media (pointer: coarse) {
+    [data-active-tool="delete"] .line::after {
+        inset: -12px 0;
+    }
+}
+
 .neuron {
     z-index: 100;
     height: 150px;
@@ -165,19 +495,26 @@ html {
 }
 
 .neuron .neuron-footer {
-    background-color: #264653;
+    border-radius: 10px 0 0 10px;
+    background-color: var(--node);
     display: flex;
     align-items: center;
 }
 
+/* überlappe die Teile um 1px, sonst entstehen beim Zoomen sichtbare Fugen */
+.neuron .neuron-body,
+.neuron .neuron-head {
+    margin-left: -1px;
+}
+
 .neuron .neuron-body {
-    background-color: #264653;
+    background-color: var(--node);
     display: flex;
     align-items: end;
 }
 
 .neuron .neuron-head {
-    background-color: #264653;
+    background-color: var(--node);
     height: 100%;
     aspect-ratio: 1/1.5;
     display: flex;
@@ -187,15 +524,17 @@ html {
 }
 
 .neuron .neuron-bias-icon {
-    margin: 0 15px 0 15px;
+    margin: 0 12px 0 10px;
 }
 
 .bias-input-value {
     background-color:white;
     margin: 1px;
     border-radius: 15px;
-    width: 50px;
-    font-size: 8px;
+    padding: 0 5px;
+    width: 58px;
+    height: 15px;
+    font-size: 11px;
     border: none;
 }
 .bias-input-value-side {
@@ -250,9 +589,10 @@ html {
 
 .neuron-input-weight {
     margin: 1px;
+    padding: 0 5px;
     border-radius: 15px;
-    width: 50px;
-    font-size: 10px;
+    width: 58px;
+    font-size: 11px;
     border: none;
 }
 
@@ -286,15 +626,73 @@ html {
     z-index: 100;
     height: 50px;
     display: flex;
-    background-color: #264653;
+    border-radius: 10px;
+    background-color: var(--node);
 }
 .eoutput{
     z-index: 100;
-    height: 90px;
-    width:620px;
+    height: 50px;
+    width: 330px;
     display: flex;
-    background-color: #264653;
+    padding-right: 8px;
+    border-radius: 10px;
+    background-color: var(--node);
 }
+.eoutput .output-icon {
+    flex-shrink: 0;
+}
+.eoutput .output-value,
+.eoutput .output-soll,
+.eoutput .output-diff,
+.eoutput .output-2diff {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 2px;
+    width: 64px;
+    margin-left: 4px;
+}
+.eoutput .output-text {
+    margin: 0;
+    padding: 0;
+    color: #fff;
+    font-size: 10px;
+    line-height: 14px;
+    background: transparent;
+}
+.eoutput .labelform {
+    display: block;
+    width: 100%;
+    height: 14px;
+    padding: 0;
+    border: 0;
+    border-bottom: 1px dashed rgba(255, 255, 255, .5);
+    color: inherit;
+    font-size: 10px;
+    background: transparent;
+}
+.eoutput .output-value-v,
+.eoutput .output-diff-v,
+.eoutput .output-2diff-v,
+.eoutput .output-soll-v {
+    box-sizing: border-box;
+    width: 100%;
+    height: 20px;
+    padding: 0 5px;
+    overflow: hidden;
+    border: 0;
+    border-radius: 5px;
+    color: #000;
+    font-size: 12px;
+    line-height: 20px;
+    background-color: #fff;
+}
+.eoutput .output-value-v,
+.eoutput .output-diff-v,
+.eoutput .output-2diff-v {
+    background-color: #d8e2e6;
+}
+
 .output-icon{
     margin: 10px;
     height: 30px;
@@ -317,15 +715,30 @@ input[type=number]::-webkit-inner-spin-button {
 }
     
 
-#farb {
-    height: 150px;
-    width: 30px;
-    background: linear-gradient(rgb(0,255,0),rgb(255,0,0)); 
-}
-
 [data-active-tool="link"][data-linking-tool-status="select-output"] .neuron:hover .neuron-output{
     transform: scale(1.5);
 }
+
+/* Ohne Maus gibt es kein Hover: zeige beim Verknüpfen alle möglichen Ausgänge bzw. Eingänge größer an */
+@media (hover: none) {
+    [data-active-tool="link"][data-linking-tool-status="select-output"] .neuron-output,
+    [data-active-tool="link"][data-linking-tool-status="select-input"] .neuron-input.free .neuron-input-icon,
+    [data-active-tool="link"][data-linking-tool-status="select-input"] .output-icon {
+        transform: scale(1.4);
+    }
+}
+
+/* ---------- Tabelle in der Seitenleiste ---------- */
+
+.side-output-t, .side-output-tr, .side-output-td {
+    border: 1px solid var(--border);
+}
+.side-output-td {
+    padding: 3px 6px;
+    font-size: 12px;
+}
+
+/* ---------- Farben während des Trainings ---------- */
 
 .locked{
     background-color: red;

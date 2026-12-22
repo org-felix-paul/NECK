@@ -110,4 +110,5 @@ function createLoadedNetwork(savedJsonFile) {
 		savedJsonFile["bias_active"];
 	onChangeBias();
 	predictNetwork();
+	setTimeout(zoomFit, 150); // warte bis die Linien gezeichnet sind
 }

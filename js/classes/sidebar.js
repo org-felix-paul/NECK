@@ -21,9 +21,9 @@ function updateSidebar(){
             ihtml+="delta: " + element.delta + "<br />";
             break;
         case 1: //Output
-            ihtml += '<h5 style="margin-bottom: 50px;">Output</h5>';
-            ihtml += '<h5>Valuehistorie:</h5>';
-            ihtml += '<h7>(Von neu zu alt)</h7>';
+            ihtml += '<h5>Output</h5>';
+            ihtml += '<h6>Valuehistorie:</h6>';
+            ihtml += '<small>(Von neu zu alt)</small>';
             //Vlalue-tabelle
             ihtml+=`<div style="overflow-x:auto;">`;
             ihtml+=`<table class="side-output-t">`;
@@ -81,7 +81,7 @@ function updateSidebar(){
             const maxValue = getGlobalMaxValue();
 
             for (const [id, matrix] of Object.entries(matrix_list)){
-                ihtml += '<div class="sidebarMatrix mb-2">';
+                ihtml += '<div class="sidebarCard'+(matrix.isDisplayed() ? ' active' : '')+'"><div class="sidebarMatrix">';
                 for (let row = 0; row < matrix.n; row++) {
                     ihtml += '<div class="sidebarMatrixRow">';
                     for (let col = 0; col < matrix.m; col++) {
@@ -96,13 +96,12 @@ function updateSidebar(){
                     ihtml += '</div>';
                 }
                 ihtml += '</div>'
-                ihtml += '<div class="row"><div class="col-6"><button class="btn btn-sm btn-primary w-100" onclick="matrix_list.'+id+'.display();" title="Einsetzen"';
+                ihtml += '<div class="sidebarCardButtons"><button class="btn btn-sm btn-primary" onclick="matrix_list.'+id+'.display();" title="Einsetzen"';
                 if (matrix.isDisplayed()) {
                     ihtml += ' disabled';
                 }
-                ihtml += '><i class="bi bi-eye-fill"></i></button></div><div class="col-6"><button class="btn btn-sm btn-outline-danger w-100" onclick="matrix_list.'+id+'.remove()" title="Löschen"';
+                ihtml += '><i class="bi bi-eye-fill"></i></button><button class="btn btn-sm btn-outline-danger" onclick="matrix_list.'+id+'.remove()" title="Löschen"';
                 ihtml += '><i class="bi bi-trash-fill"></i></button></div></div>';
-                ihtml += '<hr>';
             }
             ihtml += '<div class="d-flex justify-content-center"><button class="btn btn-sm btn-outline-secondary" onclick="newMatrix();"><i class="bi bi-plus-circle-fill"></i> hinzufügen</button></div>';
             break;

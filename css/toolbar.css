@@ -1,32 +1,220 @@
 #toolbar {
-    padding: 0 15px 0 15px;
-    height: 100%;
+    width: 190px;
+    padding: 10px;
     overflow: auto;
-    width: 225px;
-    border-right: solid 1px;
+    background-color: var(--surface);
+    border-right: 1px solid var(--border);
 }
 
 #toolbar hr {
+    margin: 10px 0;
     color: #969696;
 }
 
-#toolbar .tool {
-    border-radius: .5rem;
+#tool-dock {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+}
+
+#toolbar .tool,
+#toolbar .action {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    width: 100%;
+    padding: 7px 10px;
+    border: 0;
+    border-radius: 8px;
+    color: #212529;
+    font-size: 13px;
+    text-align: left;
+    background-color: transparent;
     cursor: pointer;
-    padding: 10px;
-    margin: 10px 0 10px 0;
-    transition: all .2s ease-in-out;
-    background-color: #fafafa;
 }
 
-#toolbar .tool:hover {
-    background-color: #f5f5f5;
+#toolbar .tool .bi,
+#toolbar .action .bi {
+    width: 18px;
+    font-size: 16px;
+    line-height: 1;
+    text-align: center;
 }
 
-#toolbar .tool.active{
-    background-color: #e6e6e6;
+#toolbar .tool img {
+    width: 18px;
+    height: 18px;
 }
 
-#toolbar .tool, #toolbar .tool * {
-    color: black;
+#toolbar .danger {
+    color: var(--bs-danger);
+}
+
+@media (hover: hover) {
+    #toolbar .tool:hover,
+    #toolbar .action:hover {
+        background-color: var(--surface-2);
+    }
+}
+
+#toolbar .tool.active,
+#toolbar .action.active {
+    color: var(--bs-primary);
+    font-weight: 600;
+    background-color: rgba(59, 96, 228, .12);
+}
+
+#toolbar .expert-toggle {
+    display: none;
+}
+
+/* ---------- Profi-Einstellungen ---------- */
+
+#expertPanel {
+    margin-top: 10px;
+    padding: 10px 0;
+    border-top: 1px solid var(--border);
+    font-size: 13px;
+}
+
+.expertModeHidden {
+    display: none;
+}
+
+#experModeContainer {
+    margin-top: 10px;
+}
+
+#expertPanel input[type="file"] {
+    max-width: 100%;
+}
+
+/* ---------- Kompaktes Layout: Werkzeuge als Leiste am unteren Rand ---------- */
+
+@media (max-width: 991.98px), (max-height: 500px) {
+    #wrapper {
+        flex-direction: column-reverse;
+    }
+
+    #toolbar {
+        z-index: 250;
+        width: auto;
+        padding: 0;
+        overflow: visible;
+        border-right: 0;
+        border-top: 1px solid var(--border);
+    }
+
+    #tool-dock {
+        flex-direction: row;
+        gap: 2px;
+        padding: 5px max(6px, env(safe-area-inset-right)) calc(5px + env(safe-area-inset-bottom)) max(6px, env(safe-area-inset-left));
+        padding-right: 28px;
+        overflow-x: auto;
+        scrollbar-width: none;
+        /* weicher Rand als Hinweis, dass die Leiste weiter scrollt */
+        -webkit-mask-image: linear-gradient(90deg, #000 calc(100% - 28px), transparent);
+        mask-image: linear-gradient(90deg, #000 calc(100% - 28px), transparent);
+    }
+    #tool-dock::-webkit-scrollbar {
+        display: none;
+    }
+    #tool-dock hr {
+        flex-shrink: 0;
+        width: 1px;
+        height: auto;
+        margin: 6px 4px;
+        border: 0;
+        background-color: currentColor;
+    }
+
+    #tool-dock .tool,
+    #tool-dock .action {
+        flex: 1 0 66px;
+        flex-direction: column;
+        gap: 4px;
+        width: auto;
+        height: 56px;
+        padding: 6px 2px 0;
+        font-size: 11px;
+        line-height: 1.1;
+        text-align: center;
+    }
+    #tool-dock .tool .bi,
+    #tool-dock .action .bi {
+        font-size: 18px;
+    }
+    #toolbar #tool-dock .expert-toggle {
+        display: flex;
+    }
+
+    #expertPanel {
+        display: none;
+        position: absolute;
+        z-index: 300;
+        left: 0;
+        right: 0;
+        bottom: 100%;
+        max-height: 60vh;
+        margin: 0;
+        padding: 16px;
+        overflow: auto;
+        border-radius: 16px 16px 0 0;
+        font-size: 14px;
+        background-color: var(--surface);
+        box-shadow: var(--shadow);
+    }
+    #toolbar {
+        position: relative;
+    }
+    #expertPanel.open {
+        display: block;
+    }
+}
+
+/* Handy im Querformat: Höhe ist knapp, die Werkzeuge wandern als schmale Leiste nach links */
+@media (max-height: 500px) and (orientation: landscape) {
+    #wrapper {
+        flex-direction: row;
+    }
+
+    #toolbar {
+        border-top: 0;
+        border-right: 1px solid var(--border);
+    }
+
+    #tool-dock {
+        flex-direction: column;
+        height: 100%;
+        padding: 5px 5px 5px max(5px, env(safe-area-inset-left));
+        overflow: hidden auto;
+        -webkit-mask-image: none;
+        mask-image: none;
+    }
+    #tool-dock hr {
+        width: auto;
+        height: 1px;
+        margin: 4px 6px;
+    }
+    #tool-dock .tool,
+    #tool-dock .action {
+        flex: 0 0 auto;
+        justify-content: center;
+        width: 44px;
+        height: 42px;
+        padding: 0;
+    }
+    #tool-dock span {
+        display: none;
+    }
+
+    #expertPanel {
+        top: 0;
+        bottom: 0;
+        left: 100%;
+        right: auto;
+        width: 320px;
+        max-height: none;
+        border-radius: 0;
+    }
 }

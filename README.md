@@ -38,13 +38,9 @@ gehe in den docs Ordner und dort in die Benutzerhandbuch.md Datei
 
 - Linienbug
 
-- Anzeigebug bei Chrome bei Backpropagation (Firefox ist perfekt für diese Website)
-
 - Neuinitialisierung Farbe anpassen
 
 - Datei anzeigen bei Skript
-
-- CSS ganze Website gut skalieren
 
 - Schalter Flip
 

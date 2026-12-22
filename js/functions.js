@@ -10,18 +10,21 @@ function pause(time) {
 
 
 // canvas scale start
+const MIN_SCALE = .2;
+const MAX_SCALE = 2;
 let canvasScale = 1;
+
+// wende canvasScale auf die Canvas an, ohne die Größe des Hintergrunds neu zu berechnen
+function applyCanvasScale() {
+    const canvas = document.getElementById('canvas');
+    canvas.style.transform = 'scale('+canvasScale+')';
+    canvas.style.width = (1/canvasScale)*100 + '%';
+    canvas.style.height = (1/canvasScale)*100 + '%';
+}
 
 function resizeCanvas() {
     const canvas = document.getElementById('canvas');
-
-    const translate = (canvasScale-1)/2*100;
-    canvas.style.transform = 'translateX('+translate+'%) translateY('+translate+'%) scale('+canvasScale+')';
-    canvas.style.MozTransform = 'translateX('+translate+'%) translateY('+translate+'%) scale('+canvasScale+')';
-    canvas.style.webkitTransform = 'translateX('+translate+'%) translateY('+translate+'%) scale('+canvasScale+')';
-
-    canvas.style.width = (1/canvasScale)*100 + '%';
-    canvas.style.height = (1/canvasScale)*100 + '%';
+    applyCanvasScale();
 
     let width = 0, height = 0; // TODO: Linien werden noch nicht richtig beachtet...
     canvas.querySelectorAll('*:not(#canvas-background)').forEach(child => {
@@ -34,19 +37,64 @@ function resizeCanvas() {
     bg.style.height = height+'px';
 }
 
+// setze den Zoom so, dass der Punkt (clientX, clientY) an seiner Stelle bleibt (Standard: Mitte der Canvas)
+function setCanvasScale(scale, clientX = null, clientY = null) {
+    const canvas = document.getElementById('canvas');
+    const box = canvas.getBoundingClientRect();
+    const x = clientX === null ? box.width/2 : clientX - box.left;
+    const y = clientY === null ? box.height/2 : clientY - box.top;
+    const contentX = x/canvasScale + canvas.scrollLeft;
+    const contentY = y/canvasScale + canvas.scrollTop;
+
+    canvasScale = Math.min(MAX_SCALE, Math.max(MIN_SCALE, scale));
+    applyCanvasScale();
+    canvas.scrollLeft = contentX - x/canvasScale;
+    canvas.scrollTop = contentY - y/canvasScale;
+}
+
 function zoomIn(){
-    canvasScale = Math.min(2, canvasScale + .1);
-    resizeCanvas();
+    setCanvasScale(canvasScale + .1);
 }
 
 function zoomOut(){
-    canvasScale = Math.max(.2, canvasScale -= .1);
-    resizeCanvas();
+    setCanvasScale(canvasScale - .1);
 }
 
 function zoomReset(){
-    canvasScale = 1;
+    setCanvasScale(1);
+}
+
+// zoome so, dass das ganze Netz sichtbar ist (nie größer als 1:1)
+function zoomFit(){
+    const canvas = document.getElementById('canvas');
+    const wrapper = document.getElementById('canvas-wrapper');
+    const elements = [...canvas.querySelectorAll('.canvas-element')];
+    if (elements.length === 0) {
+        zoomReset();
+        return;
+    }
+
+    // Bereich, den das Netz einnimmt (in Canvas-Koordinaten)
+    const reference = document.getElementById('referencePoint').getBoundingClientRect();
+    const boxes = elements.map(element => element.getBoundingClientRect());
+    const left = (Math.min(...boxes.map(box => box.left)) - reference.left)/canvasScale;
+    const right = (Math.max(...boxes.map(box => box.right)) - reference.left)/canvasScale;
+    const top = (Math.min(...boxes.map(box => box.top)) - reference.top)/canvasScale;
+    const bottom = (Math.max(...boxes.map(box => box.bottom)) - reference.top)/canvasScale;
+
+    const margin = 20;
+    const controls = 55; // Platz für die Zoom-Buttons am unteren Rand
+    const viewWidth = wrapper.clientWidth;
+    const viewHeight = wrapper.clientHeight - controls;
+    canvasScale = Math.max(MIN_SCALE, Math.min(
+        1,
+        viewWidth/(right - left + 2*margin),
+        viewHeight/(bottom - top + 2*margin)
+    ));
     resizeCanvas();
+    // zentriere das Netz; passt es nicht ganz drauf, zeige den Anfang
+    canvas.scrollLeft = left - Math.max(margin, (viewWidth/canvasScale - (right - left))/2);
+    canvas.scrollTop = top - Math.max(margin, (viewHeight/canvasScale - (bottom - top))/2);
 }
 // canvas scale end
 
@@ -56,46 +104,94 @@ function toggleActivationFunctionFields() { // TODO: kann diese Funktion gelösc
     document.getElementById('eigeneFunktionContainer').classList.toggle('hideActivationInputs');
 }
 
+// Auf kleinen Bildschirmen liegen die Leisten als Schubladen über der Canvas, es ist immer nur eine offen.
+// Die Bedingung muss zu den Media Queries in css/main.css passen.
+const compactLayout = window.matchMedia('(max-width: 991.98px), (max-height: 500px)');
+
+function isPanelOpen(name) {
+    switch (name) {
+        case 'training': return !document.getElementById('navbarsExample07XL').classList.contains('topBarHidden');
+        case 'sidebar': return !document.getElementById('wrapper').classList.contains('sideBarHidden');
+        case 'expert': return document.getElementById('expertPanel').classList.contains('open');
+    }
+}
+
+function setPanel(name, open) {
+    if (open && compactLayout.matches) {
+        closePanels();
+    }
+    switch (name) {
+        case 'training':
+            document.getElementById('navbarsExample07XL').classList.toggle('topBarHidden', !open);
+            break;
+        case 'sidebar':
+            document.getElementById('wrapper').classList.toggle('sideBarHidden', !open);
+            break;
+        case 'expert':
+            document.getElementById('expertPanel').classList.toggle('open', open);
+            break;
+    }
+    updatePanelState();
+}
+
+function updatePanelState() {
+    let anyOpen = false;
+    document.querySelectorAll('[data-panel]').forEach(button => {
+        const open = isPanelOpen(button.dataset.panel);
+        anyOpen = anyOpen || open;
+        button.classList.toggle('active', open);
+        button.setAttribute('aria-expanded', open);
+    });
+    document.getElementById('backdrop').classList.toggle('visible', anyOpen);
+}
+
+function closePanels() {
+    document.getElementById('navbarsExample07XL').classList.add('topBarHidden');
+    document.getElementById('wrapper').classList.add('sideBarHidden');
+    document.getElementById('expertPanel').classList.remove('open');
+    updatePanelState();
+}
+
 function showSidebar() {
-    document.getElementById('wrapper').classList.remove('sideBarHidden');
+    setPanel('sidebar', true);
 }
 function hideSidebar() {
-    document.getElementById('wrapper').classList.add('sideBarHidden');
+    setPanel('sidebar', false);
 }
 function toggleSidebar() {
-    document.getElementById('wrapper').classList.toggle('sideBarHidden');
+    setPanel('sidebar', !isPanelOpen('sidebar'));
 }
 
-function showTopBar() { 
-    document.getElementById('navbarsExample07XL').classList.remove('topBarHidden');
+function showTopBar() {
+    setPanel('training', true);
 }
 function hideTopBar() {
-    document.getElementById('navbarsExample07XL').classList.add('topBarHidden');
+    setPanel('training', false);
 }
 function toggleTopBar() {
-    document.getElementById('navbarsExample07XL').classList.toggle('topBarHidden');
+    setPanel('training', !isPanelOpen('training'));
 }
 
-function showExpertMode() {
-    document.getElementById('experModeContainer').classList.remove('expertModeHidden');
+// Schublade mit den Profi-Einstellungen (nur auf kleinen Bildschirmen, sonst sind sie Teil der Toolbar)
+function toggleExpertPanel() {
+    setPanel('expert', !isPanelOpen('expert'));
 }
-function hideExpertMode() {
-    document.getElementById('experModeContainer').classList.add('expertModeHidden');
+
+function toggleMenu(open) {
+    document.getElementById('fileMenu').classList.toggle('open', open);
 }
-let i = 0;
+
+function setOptionVisible(option, visible) {
+    option.hidden = !visible;
+    option.disabled = !visible; // iOS zeigt versteckte Optionen trotzdem an
+}
+
+// übernehme den Zustand des Profi-Schalters
 function toggleExpertMode() {
-    document.getElementById('experModeContainer').classList.toggle('expertModeHidden');
-    eigenesTrainingOption = document.getElementById('trainingMethod')[2];
-    eigeneAktivierungsfunktion = document.getElementById('linearityFunction')[3];
-    if (i % 2 == 0){
-        eigenesTrainingOption.style.display = 'none';
-        eigeneAktivierungsfunktion.style.display = 'none';
-    }
-    else {
-        eigenesTrainingOption.style.display = 'block';
-        eigeneAktivierungsfunktion.style.display = 'block';
-    }
-    i +=1;
+    const active = document.getElementById('expertMode').checked;
+    document.getElementById('experModeContainer').classList.toggle('expertModeHidden', !active);
+    setOptionVisible(document.getElementById('trainingMethod')[2], active);
+    setOptionVisible(document.getElementById('linearityFunction')[3], active);
 }
 
 
@@ -112,12 +208,6 @@ function observeSubtree(elem, callback, init = false) {
     if (init) {
         callback();
     }
-}
-
-function resize() {
-    const top_bar_height = document.getElementById('top-bar').offsetHeight;
-    const bottom_bar_height = document.getElementById('bottom-bar').offsetHeight;
-    document.getElementById('wrapper').style.height = window.innerHeight-top_bar_height-bottom_bar_height+'px';
 }
 
 let ID_canvasScale = 0;

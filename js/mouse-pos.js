@@ -7,13 +7,13 @@ function getCanvasMousePos(event) {
         case 'touchstart':
         case 'touchend':
             return {
-                left: (1/canvasScale) * (event.touches[0].clientX - box.left + canvas.scrollLeft),
-                top: (1/canvasScale) * (event.touches[0].clientY - box.top + canvas.scrollTop)
+                left: (event.touches[0].clientX - box.left)/canvasScale + canvas.scrollLeft,
+                top: (event.touches[0].clientY - box.top)/canvasScale + canvas.scrollTop
             }
         default:
             return {
-                left: (1/canvasScale) * (event.clientX - box.left + canvas.scrollLeft),
-                top: (1/canvasScale) * (event.clientY - box.top + canvas.scrollTop)
+                left: (event.clientX - box.left)/canvasScale + canvas.scrollLeft,
+                top: (event.clientY - box.top)/canvasScale + canvas.scrollTop
             }
     }
 }

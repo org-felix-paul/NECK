@@ -1,111 +1,60 @@
-// wenn nicht Backpropagation als Verfahren genutzt wird, wird das div mit der Lernrate gelöscht und das div mit dem Heatfaktor hinzugefügt
+// Schalte die Optionen um, sobald ein anderes Verfahren oder eine andere Aktivierungsfunktion gewählt wird.
+// Dafür wird 'change' am <select> genutzt: 'click' auf <option> feuert in Chrome und auf dem Handy nicht.
 
-// wenn Backpropagation als Verfahren genutzt wird, wird das div mit dem Heatfaktor gelöscht und das div mit der Lernrate hinzugefügt
-// wenn backpropagation als verfahren gewählt wurde zeige Lernrate statt Heatfaktor an
-// wenn ein anderes lernverfahren genutzt wird - zeige Heatfaktor statt Lernrate an
-for (let i=0; i< 3; i++) {
-    optionButton = this.document.getElementById('trainingMethod')[i];
-    optionButton.addEventListener('click', e => { // führe diesen Code aus, wenn das Element angeklickt wird
-        // backpropagation gewählt - zeige lernrate
-        if (i==1) {
-            // lösche heatfaktor raus
-            deleteElement = this.document.getElementById('heatFactor-inner')
-            // todo: lösche deleteelement nur wenn es existiert
-            deleteElement.remove();
-            // zeige die Verschlechterungswahrscheinlichkeit nicht an
-            document.getElementById('acceptErrorPossibility').style.display = 'none';
-            // zeige lernrate an
-            // todo: ergänze das anzeigen der lernrate
-            this.document.getElementById('heatFactor-container').innerHTML += ' '+
-                '<div id="lernrate-inner">'+
-                '<!-- Heat-Faktor-Div -->'+
-                '<div class="mx-md-2 TopText" data-toggle="tooltip" data-placement="bottom" title="Gebe die Lernrate ein. Hier bietet es sich an 10er Potenzen durchzuprobieren von 10^3 bis 10^-3">'+
-                '<div>'+
-                '   <label for="heatFactor">Lernrate: </label>'+
-                ' <input  type="number" id="heatFactor" value="0.1"/>'+
-                '</div>'+
-                '<div class="d-flex justify-content-between">'+
-                '   Aktuelle Lernrate:'+
-                '   <div id="currentHeatFactor" > </div>'+
-                '</div>'+
-                '</div>'+
-                '</div> <!-- end heat faktor inner -->'
+const heatFactorHTML =
+    '<div id="heatFactor-inner">'+
+    '<div title="Gebe die Anpassungsgeschwindigkeit der Gewichte an.">'+
+    '   <label for="heatFactor">Heat-Faktor</label>'+
+    '   <div class="range">'+
+    '       <input type="range" id="heatFactor" min="1" max="100" step="0.5" value="50" oninput="this.nextElementSibling.value=this.value">'+
+    '       <output>50</output>'+
+    '   </div>'+
+    '   <div class="current">Aktueller Heatfaktor: <div id="currentHeatFactor"></div></div>'+
+    '</div>'+
+    '<div title="Gebe die Abnahme der Anpassungsgeschwindigkeit der Gewichte an.">'+
+    '   <label for="heatFactorRate">Heat-Faktor Abnehmrate</label>'+
+    '   <div class="range">'+
+    '       <input type="range" id="heatFactorRate" min="1" max="99" step="0.5" value="50" oninput="this.nextElementSibling.value=this.value">'+
+    '       <output>50</output>'+
+    '   </div>'+
+    '</div>'+
+    '</div>';
 
-        }
+const learningRateHTML =
+    '<div id="lernrate-inner">'+
+    '<div title="Gebe die Lernrate ein. Hier bietet es sich an 10er Potenzen durchzuprobieren von 10^3 bis 10^-3">'+
+    '   <label class="field"><span>Lernrate</span><input type="number" id="heatFactor" value="0.1" step="any"></label>'+
+    '   <div class="current">Aktuelle Lernrate: <div id="currentHeatFactor"></div></div>'+
+    '</div>'+
+    '</div>';
 
-        // backpropagation nicht gewählt - zeige heatfaktor
-        else {
-            // lösche lernrate
-            deleteElement = this.document.getElementById('lernrate-inner')
-            // todo: lösche deleteelement nur wenn es existiert
-            deleteElement.remove();
-            // zeige verschlechterungswahrscheinlichkeit wieder an
-            document.getElementById('acceptErrorPossibility').style.display = 'block';
-            // zeige heatfaktor an
-            this.document.getElementById('heatFactor-container').innerHTML += ' '+
-            '<div id="heatFactor-inner">'+
-            '<!-- Heat-Faktor-Div -->'+
-            '<div class="mx-md-2 TopText" data-toggle="tooltip" data-placement="bottom" title="Gebe die Anpassungsgeschwindigkeit der Gewichte an.">'+
-            '<div>'+
-            '   <label for="heatFactor">Heat-Faktor</label>'+
-            '   <div class="d-flex justify-content-between">'+
-            '       <input class="form-control-range TopSlide mx-1" type="range" id="heatFactor" min="1" max="100" step="0.5" value="50" oninput="this.nextElementSibling.value=this.value">'+
-            '           <output></output>'+
-            '   </div>'+
-            '</div>'+
-            '<div class="d-flex justify-content-between">'+
-            '   Aktueller Heatfaktor:'+
-            '   <div id="currentHeatFactor" > </div>'+
-            '</div>'+
-            '</div>'+
-            '<!-- Heat Faktor Abnehmrate range-->'+
-            '<div class="mx-md-2 TopText" data-toggle="tooltip" data-placement="bottom" title="Gebe die Abnahme der Anpassungsgeschwindigkeit der Gewichte an.">'+
-            '    <label for="heatFactorRate">Heat-Faktor Abnehmrate</label>'+
-            '    <div class="d-flex justify-content-between">'+
-            '        <input class="form-control-range TopSlide" type="range"" id="heatFactorRate" min="1" max="99" step="0.5" value="50" oninput="this.nextElementSibling.value=this.value">'+
-            '            <output></output>'+
-            '    </div>'+
-            '</div>'+
-            '</div> <!-- end heat faktor inner -->'
-        }
-    })
-}
+const ownFunctionHTML =
+    '<div id="eigeneFunktionInneres">'+
+    '<textarea id="box" rows="2" placeholder="Gib deine Funktion hier ein: &#10;2*x + x**2+ Math.sin(x)"></textarea>'+
+    '<textarea id="box2" rows="2" placeholder="Gib die Ableitung deiner Funktion hier ein: &#10;2+2*x+ Math.cos(x)"></textarea>'+
+    '</div>';
 
+// Backpropagation: zeige die Lernrate statt Heatfaktor und Verschlechterungswahrscheinlichkeit
+document.getElementById('trainingMethod').addEventListener('change', event => {
+    const backpropagation = event.target.selectedIndex === 1;
+    const learningRateShown = document.getElementById('lernrate-inner') !== null;
+    if (backpropagation !== learningRateShown) {
+        document.getElementById('heatFactor-container').innerHTML = backpropagation ? learningRateHTML : heatFactorHTML;
+    }
+    document.getElementById('acceptErrorPossibility').style.display = backpropagation ? 'none' : 'block';
+    // Backpropagation unterstützt nur den quadratischen Fehler
+    setOptionVisible(document.getElementById('errorMetrik')[1], !backpropagation);
+});
 
-
-
-
-// wenn nicht die eigene Aktivierungsfunktion gewählt wurde - lösche die eingabefelder
-for (let i=0; i< 3; i++){
-    optionButton = this.document.getElementById('linearityFunction')[i];
-    optionButton.addEventListener('click', e => { // führe diesen Code aus, wenn das Element angeklickt wird
-        deleteElement = this.document.getElementById('eigeneFunktionInneres')
-        // todo: lösche deleteelement nur wenn es existiert
-        deleteElement.remove();
-    })
-}
-
-// zeige eingabefelder an wenn die eigene aktivierungsfunktion genutzt werden soll
-eigeneFunktionOption = this.document.getElementById('linearityFunction')[3];
-eigeneFunktionOption.addEventListener('click', e => { // führe diesen Code aus, wenn das Element angeklickt wird
-    this.document.getElementById('eigeneFunktionContainer').innerHTML += ' '+
-        '<div id="eigeneFunktionInneres">' +
-        '<textarea id="box" rows="2" cols="30" placeholder="Gib deine Funktion hier ein: &#10;2*x + x**2+ Math.sin(x)"></textarea>'+
-        '<textarea id="box2" rows="2" cols="30" placeholder="Gib die Ableitung deiner Funktion hier ein: &#10;2+2*x+ Math.cos(x)"></textarea> <br>'+
-        //'<button style="width: 2cm;height: 1cm;" id="execute">laden</button>;' +
-        '</div>'
-})
-
-// wenn backpropagation als verfahren gewählt wurde zeige die option der eigenen Fehlerfunktion nicht mehr an
-// wenn ein anderes lernverfahren genutzt wird - zeige auch andere fehlermetriken an
-for (let i=0; i< 3; i++) {
-    optionButton = this.document.getElementById('trainingMethod')[i];
-    optionButton.addEventListener('click', e => { // führe diesen Code aus, wenn das Element angeklickt wird
-        errormetrikabsoluteError = document.getElementById('errorMetrik')[1];
-        if (i == 1) errormetrikabsoluteError.style.display = 'none';
-        else errormetrikabsoluteError.style.display = 'block';
-    })
-}
+// zeige die Eingabefelder nur, wenn die eigene Aktivierungsfunktion genutzt werden soll
+document.getElementById('linearityFunction').addEventListener('change', event => {
+    const container = document.getElementById('eigeneFunktionContainer');
+    if (event.target.selectedIndex !== 3) {
+        container.innerHTML = '';
+    } else if (document.getElementById('eigeneFunktionInneres') === null) {
+        container.innerHTML = ownFunctionHTML;
+    }
+});
 
 // blende textfeld zur eingabe eines skripts ein oder aus je nachdem ob man die online oder offline version der website nutzt
 document.addEventListener('change',(e)=>{

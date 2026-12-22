@@ -28,9 +28,8 @@
     });
 
     window.addEventListener('resize', () => {
-        resize();
+        resizeCanvas();
     });
-    resize();
 
     // Wähle das Verschiebewerkzeug als Standardtool
     setTool('move');

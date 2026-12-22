@@ -1,6 +1,6 @@
 .matrix {
     padding: 5px;
-    background-color: rgb(38, 70, 83);
+    background-color: var(--node);
     border-radius: 15px;
 }
 
@@ -11,6 +11,8 @@
 .matrix input {
     width: 50px;
     aspect-ratio: 1/1;
+    padding: 0;
+    font-size: 18px;
     text-align: center;
     border-radius: .5rem;
     border: none;
@@ -30,11 +32,34 @@
     appearance: none !important;
 }
 
+/* Datensätze in der Seitenleiste: kleine Vorschau links, Buttons rechts */
+#sideBar .sidebarCard {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    margin: 8px 0;
+    padding: 8px;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+}
+
+#sideBar .sidebarCard.active {
+    border-color: var(--bs-primary);
+    box-shadow: 0 0 0 1px var(--bs-primary);
+}
+
 #sideBar .sidebarMatrix {
-    width: 100%;
-    border-radius: .5rem;
+    width: 64px;
+    flex-shrink: 0;
+    border-radius: 6px;
     overflow: hidden;
-    border: 1px solid black;
+    border: 1px solid var(--muted);
+}
+
+#sideBar .sidebarCardButtons {
+    display: flex;
+    gap: 6px;
 }
 
 #sideBar .sidebarMatrixRow {
@@ -46,4 +71,3 @@
     width: 100%;
     aspect-ratio: 1/1;
 }
-
