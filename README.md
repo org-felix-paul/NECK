@@ -18,7 +18,7 @@ Einfach die index.html im Browser öffnen und loslegen!
 
 ## Nutzung
 
-Klicke rechts oben auf der Website auf die Fragezeichen für ein umfangreiches Handbuch oder 
+Klicke rechts oben auf der Website auf das Fragezeichen (auf dem Handy im Menü mit den drei Punkten) für ein umfangreiches Handbuch oder
 gehe in den docs Ordner und dort in die Benutzerhandbuch.md Datei
 
 

@@ -15,19 +15,29 @@ Ein Neuronales Netz ist angelehnt an das menschliche Gehirn. In der Mitte der We
 In diesem Abschnitt werden nur die einzelnen Elemente auf dem Raster benannt. Die Elemente selbst werden in einem 
 folgenden Abschnitt detailliert erklärt. 
 
-Links oben ist eine **Eingabetabelle (Eingabematrix) **. In dieser Matrix sind Eingabedaten gespeichert mit denen dein neuronales Netz lernen soll. 
+Links oben ist eine **Eingabetabelle (Eingabematrix)**. In dieser Matrix sind Eingabedaten gespeichert mit denen dein neuronales Netz lernen soll. 
 
 Diese Eingabetabelle ist mittels Linien mit **Neuronen** verbunden. Die Neuronen sind die Fünfecke mit den kleinen Textfeldern und der bunten Spitze. In der unteren Abbildung sind 3 Neuronen zu sehen. 
 
 ![Benutzeroberfläche initial](img/oberflaeche1.png)
 
-Rechts unten siehst du eine **Farbskala**. 
+Links unten siehst du eine **Farbskala**. Rechts oben auf dem Raster steht, in welcher **Runde** sich das Training gerade befindet.
 
-Unter der Farbskala sind **Zoom Knöpfe**.  Links für heraus, in der Mitte für reinzoomen. Mit dem rechten Knopf kommst du wieder zum Standardzoom zurück. 
+Rechts unten sind die **Zoom-Knöpfe**. Von links nach rechts: herauszoomen, hineinzoomen, normale Größe (1:1) und ganzes Netz anzeigen. Mit gedrückter Strg-Taste kannst du auch mit dem Mausrad zoomen. 
 
-Zoomst du heraus wirst du rechts neben den Neuronen auch einen **Ergebnis - Output (Ausgabe)** sehen. Mit Output ist das gesamte Rechteck gemeint.
+Ganz rechts neben den Neuronen siehst du einen **Ergebnis - Output (Ausgabe)**. Mit Output ist das gesamte Rechteck gemeint.
 
-![Oberflaeche rausgezoomt um Output zu sehen](img/oberflaeche2.png)
+#### NECK auf Handy und Tablet
+
+![NECK auf dem Handy: Startansicht, Einstellungen und Datensatz](img/handy.png)
+
+Auf kleinen Bildschirmen funktioniert alles genauso, nur die Leisten sind anders angeordnet:
+
+- Die **Werkzeuge** liegen als Leiste am unteren Rand, im Querformat auf dem Handy links. Die Leiste lässt sich verschieben, um alle Werkzeuge zu erreichen.
+- Die **Einstellungen**, der **Datensatz** und der **Profi-Modus** öffnen sich über ihren Knopf. Tippst du daneben, schließen sie sich wieder.
+- **Speichern**, **Datei öffnen** und die Handbücher findest du oben rechts im Menü mit den drei Punkten.
+- Mit **zwei Fingern** zoomst du hinein und heraus. Ist das Netz größer als der Bildschirm, verschiebst du den Ausschnitt mit einem Finger auf einer freien Stelle.
+- Der Knopf ganz rechts unten auf dem Raster zeigt wieder das ganze Netz.
 
 
 
@@ -41,25 +51,25 @@ In der linken Sidebar findest du alles um dein Netz zu erstellen und zu verände
 - ein Neuron 
 - oder einen Output
 
-und hälst die Maus gedrückt, so kannst du die Elemente beliebig auf dem Raster verschieben. Die Linien verschieben sich automatisch mit.
+und hältst die Maus oder den Finger gedrückt, so kannst du die Elemente beliebig auf dem Raster verschieben. Die Linien verschieben sich automatisch mit.
 
-Klickst du auf **Neuron erstellen** aktivierst du damit dieses Werkzeug. Immer wenn du danach auf das Raster klickst erstellst du ein neues Neuron. Dieses Neuron ist aber noch nicht mit einem anderen Element auf dem Raster verbunden (also noch sinnlos).
+Klickst du auf **Neuron** aktivierst du damit dieses Werkzeug. Immer wenn du danach auf das Raster klickst erstellst du ein neues Neuron. Dieses Neuron ist aber noch nicht mit einem anderen Element auf dem Raster verbunden (also noch sinnlos).
 
 > ⚠️ Wenn du mehrmals auf die gleiche Stelle klickst erstellst du jedes mal ein neues Neuron auch wenn du es nicht direkt siehst. Klickst du anschließend aber auf Verschieben wirst du merken, dass du mehrere Neuronen erstellt hast.
 
- Klickst du auf **Output erstellen** erstellst du mit jedem Klick auf das Raster einen Output.
+ Klickst du auf **Output** erstellst du mit jedem Klick auf das Raster einen Output.
 
 Ein **Output** ist im Gegensatz zum Ergebnis-Output ein kleines Rechteck mit nur einer Zahl.
 
 ![Output Darstellung](img/output.png)
 
-Im oberen Bild siehst du rechts ein kleines Rechteck mit einem grünen Kreis und einer 5 darin. Das ist ein Output. 
+Im oberen Bild siehst du rechts ein kleines Rechteck mit einem grünen Kreis und einer 4 darin. Das ist ein Output. 
 
   
 
 > ⚠️  Ein Output und ein Ergebnis Output sind unterschiedliche Elemente! Eine nähere Erklärung  zu den Elementen findest du im Abschnitt "Detaillierte Erklärung der Elemente"
 
-Mit dem Button **Ergebnis-Output** erstellst du immer wenn du auf das Raster klickst einen Ergebnis-Output. (Ein Ergebnisoutput war das große Rechteck im zweiten Bild. Er enthält 4 Zahlen und ist deutlich größer als ein normaler Output)  
+Mit dem Button **Ergebnis-Output** erstellst du immer wenn du auf das Raster klickst einen Ergebnis-Output. (Ein Ergebnis-Output ist das breite Rechteck ganz rechts im ersten Bild. Er enthält 4 Zahlen und ist größer als ein normaler Output)  
 
 Mit dem Button **Verknüpfen** erstellst du **Linien** zwischen zwei Elementen auf dem Raster. Du kannst 
 
@@ -96,13 +106,13 @@ Mit dem  **Vorhersagen-Button** aktualisierst du die Ausgabe an den Ergebnis-Out
 
 ![rechte Sidebar Screenshot](img/rechte-sidebar.png)
 
-Rechts neben dem Raster siehst du die rechte Sidebar, die im oberen Foto dargestellt ist. Hier siehst du die **Eingabematrizen** farblich dargestellt. Jedes farbliche Viereck steht für eine Eingabematrix. Je heller die Felder einer Eingabematrix gefärbt sind, desto kleiner sind die Werte in ihr. Im oberen Foto siehst du beispielsweise drei Eingabematrizen, wobei die erste nur 0en enthält, die zweite nur 1en und die dritte nur 2en. Dementsprechend sind die Eingabematrizen eingefärbt.
+Rechts neben dem Raster siehst du die rechte Sidebar, die im oberen Foto dargestellt ist. Mit dem Button **Datensatz** in der Topbar blendest du sie ein und aus, auf dem Handy und Tablet ist sie am Anfang zu. Hier siehst du die **Eingabematrizen** farblich dargestellt. Jedes farbliche Viereck steht für eine Eingabematrix. Je heller die Felder einer Eingabematrix gefärbt sind, desto kleiner sind die Werte in ihr. Im oberen Foto siehst du beispielsweise drei Eingabematrizen, wobei die erste nur 1en enthält, die zweite nur 2en und die dritte nur 3en. Dementsprechend sind die Eingabematrizen eingefärbt. Die Eingabematrix, die gerade auf dem Raster liegt, ist blau umrandet.
 
 Im Regelfall hast du in einer Eingabematrix viele verschiedene Werte. Die untere Matrix hat enthält zum Beispiel die Zahlen -1, 1, 2, 3
 
 ![Eingabematrix Beispiel mit verschiedenen Werten](img/eingabematrix.png)
 
-Unter jeder Eingabematrix siehst du links einen **Anzeige Button** und rechts einen **Löschen-Button**. Klickst du auf den Anzeige Button wird diese Eingabematrix auf dem Raster angezeigt und du kannst im Ergebnis-Output ablesen wie gut diese spezifische Matrix/ dieses spezifische Beispiel gelernt wurde. Hier wird der Ergebnis-Output tatsächlich mit dem Anzeigen immer aktualisiert und du musst nicht nochmal extra auf "Vorhersagen" klicken. 
+Neben jeder Eingabematrix siehst du einen **Anzeige Button** (Auge) und einen **Löschen-Button** (Mülleimer). Klickst du auf den Anzeige Button wird diese Eingabematrix auf dem Raster angezeigt und du kannst im Ergebnis-Output ablesen wie gut diese spezifische Matrix/ dieses spezifische Beispiel gelernt wurde. Hier wird der Ergebnis-Output tatsächlich mit dem Anzeigen immer aktualisiert und du musst nicht nochmal extra auf "Vorhersagen" klicken. 
 
 Mit dem Löschen Button löschst du die Eingabematrix komplett. Das heißt sie wird nicht nur nicht mehr angezeigt, sondern ist komplett weg! 
 
@@ -112,7 +122,7 @@ Ganz unten in der rechten Sidebar ist ein Button **"hinzufügen"** mit dem du ne
 
 > Die Farben zur Darstellung der Matrizen gucken den größten und kleinsten Wert aller Matrizen und färben diese dementsprechend ein. Erstellst du eine neue Matrix die einen enorm große Zahl enthält werden alle anderen Matrizen fast vollständig weiß sein. 
 
-Über den ganzen Matrizen in der rechten Sidebar sind zwei Zahlenfelder. Diese geben die **Größe der Eingabetabellen** an. Zuerst die Anzahl der Zeilen dann die Anzahl der Spalten. Erhöhst du die Anzahl der Zeilen oder Spalten werden entsprechend neue Zeilen oder Spalten unten bzw. rechts angehängt. Diese neuen Zeilen enthalten dann aber nur 0en und müssen dann wie zuvor beschrieben auf dem Raster mit neuen Werten gefüllt werden. 
+Über den ganzen Matrizen in der rechten Sidebar sind zwei Auswahlfelder. Diese geben die **Größe der Eingabetabellen** an. Zuerst die Anzahl der Zeilen dann die Anzahl der Spalten. Erhöhst du die Anzahl der Zeilen oder Spalten werden entsprechend neue Zeilen oder Spalten unten bzw. rechts angehängt. Diese neuen Zeilen enthalten dann aber nur 0en und müssen dann wie zuvor beschrieben auf dem Raster mit neuen Werten gefüllt werden. 
 
 Verringert man die Anzahl der Zeilen oder Spalten wird die unterste bzw. am weitesten rechteste Zeile oder Spalte gelöscht. 
 
@@ -124,7 +134,11 @@ Mit dem **normalisieren** Button in der rechten Sidebar werden alle Werte aller 
 
 ![Topbar](img/Topbar.png)
 
-Mit dem "**Pfeil nach unten**"-Button links oben kann man in den Einstellungsmodus der Topbar wechseln. Der **Speichern-Button** speichert das aktuelle Netz inklusive der Matrizen. Analog kann mit dem **Laden-Button** ein gespeichertes Netz geladen werden. 
+Links in der Topbar steuerst du das Training: **Eine Runde** trainiert genau eine Runde. **Runden starten** trainiert so viele Runden, wie im Zahlenfeld daneben stehen. **Stopp** bricht das Training ab.
+
+Rechts öffnest und schließt du mit **Einstellungen** die Trainingseinstellungen und mit **Datensatz** die rechte Sidebar. Daneben folgen vier Symbole: **Speichern** speichert das aktuelle Netz inklusive der Matrizen, mit **Datei öffnen** lädst du ein gespeichertes Netz. Dahinter liegen das Benutzerhandbuch und das Entwicklerhandbuch. Auf dem Handy und Tablet sind diese vier Punkte im Menü mit den drei Punkten.
+
+In den Einstellungen legst du fest, wie trainiert wird. 
 
 Es gibt 3 verschiedene **Lernverfahren** zur Auswahl - "Random", "Backpropagation" und "eigenes Verfahren". Eigenes Verfahren ist jedoch nur im Profimodus auswählbar. Die **Aktivierungsfunktion** skaliert den Output der Neuronen. Nur im Profimodus kann man eine eigene Aktivierungsfunktion eingeben. Da für Backpropagation auch die Ableitung der Aktivierungsfunktion benötigt wird, muss diese bei der eigenen Aktivierungsfunktion auch mit eingegeben werden. 
 
@@ -134,7 +148,7 @@ Es gibt 3 verschiedene **Lernverfahren** zur Auswahl - "Random", "Backpropagatio
 
 Ist der **Geschwindigkeit** Regler auf größer 0 eingestellt, läuft das Training verzögert ab und es werden Farben zur Animation und besserem Verständnis des Trainings eingesetzt.  Die Geschwindigkeit kann auch während des Trainings verändert werden und passt sich dann direkt an. 
 
-Ein gestartetes Training kann jederzeit mit dem Button **Training abbrechen** abgebrochen werden. Hierbei bleiben die durch das Training gesetzte Werte bestehen und werden nicht zurückgesetzt. Dies ermöglicht es, anfangs beispielsweise 20 Runden zu trainieren, sich die Gewichte anzugucken und die Tendenz in der sie sich entwickeln und anschließend einfach mit den neu gelernten Gewichten weiter zu trainieren.
+Ein gestartetes Training kann jederzeit mit dem Button **Stopp** abgebrochen werden. Hierbei bleiben die durch das Training gesetzte Werte bestehen und werden nicht zurückgesetzt. Dies ermöglicht es, anfangs beispielsweise 20 Runden zu trainieren, sich die Gewichte anzugucken und die Tendenz in der sie sich entwickeln und anschließend einfach mit den neu gelernten Gewichten weiter zu trainieren.
 
 #### Animationsfarben
 
@@ -200,7 +214,7 @@ Ein **Output**  ist nur eine einzelne Zahl. Ihn kannst du mit Neuronen verbinden
 
 ## Profi Modus
 
-In der linken Sidebar ist ganz unten ein Schalter, mit dem du den **Profimodus einschalten** kannst. 
+In der linken Sidebar ist ganz unten ein Schalter, mit dem du den **Profimodus einschalten** kannst. Auf dem Handy und Tablet tippst du dafür zuerst ganz am Ende der Werkzeugleiste auf **Profi-Modus**. 
 
 ![Profimodus Screenshot](img/linker-profimodus.png)
 
@@ -229,7 +243,7 @@ PS, Preis, Anzahl Sitze, Gewicht, Maximalgeschwindigkeit, Spritverbrauch
 Hat man eine csv-Datei in dieser Form, so kann man diese wie folgt laden:
 
 -  Wähle mittels **Anzahl Datensätze** aus, wie viele der Datensätze aus der Datei geladen werden sollen (hat man eine Datei mit 100.000 Daten so empfiehlt es sich zum Testen kleinere Stichproben aus den Daten auszuwählen)
-- Klicke auf das **Textfeld "Lade Datensatz hoch"** und wähle die Datei mit deinen Eingaben aus
+- Klicke auf den Button **"Lade Datensatz hoch"** und wähle die Datei mit deinen Eingaben aus. Danach steht der Dateiname auf dem Button
 - Klicke anschließend auf den Button **Hochladen** - erst dann werden die Matrizen auf der Website erstellt
 
 > ⚠️ Ohne das Klicken auf Hochladen passiert nichts. 

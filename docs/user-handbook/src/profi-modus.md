@@ -1,6 +1,6 @@
 ## Profi Modus
 
-In der linken Sidebar ist ganz unten ein Schalter, mit dem du den **Profimodus einschalten** kannst. 
+In der linken Sidebar ist ganz unten ein Schalter, mit dem du den **Profimodus einschalten** kannst. Auf dem Handy und Tablet tippst du dafür zuerst ganz am Ende der Werkzeugleiste auf **Profi-Modus**. 
 
 ![Profimodus Screenshot](img/linker-profimodus.png)
 
@@ -29,7 +29,7 @@ PS, Preis, Anzahl Sitze, Gewicht, Maximalgeschwindigkeit, Spritverbrauch
 Hat man eine csv-Datei in dieser Form, so kann man diese wie folgt laden:
 
 -  Wähle mittels **Anzahl Datensätze** aus, wie viele der Datensätze aus der Datei geladen werden sollen (hat man eine Datei mit 100.000 Daten so empfiehlt es sich zum Testen kleinere Stichproben aus den Daten auszuwählen)
-- Klicke auf das **Textfeld "Lade Datensatz hoch"** und wähle die Datei mit deinen Eingaben aus
+- Klicke auf den Button **"Lade Datensatz hoch"** und wähle die Datei mit deinen Eingaben aus. Danach steht der Dateiname auf dem Button
 - Klicke anschließend auf den Button **Hochladen** - erst dann werden die Matrizen auf der Website erstellt
 
 > ⚠️ Ohne das Klicken auf Hochladen passiert nichts. 

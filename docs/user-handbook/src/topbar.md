@@ -2,7 +2,11 @@
 
 ![Topbar](img/Topbar.png)
 
-Mit dem "**Pfeil nach unten**"-Button links oben kann man in den Einstellungsmodus der Topbar wechseln. Der **Speichern-Button** speichert das aktuelle Netz inklusive der Matrizen. Analog kann mit dem **Laden-Button** ein gespeichertes Netz geladen werden. 
+Links in der Topbar steuerst du das Training: **Eine Runde** trainiert genau eine Runde. **Runden starten** trainiert so viele Runden, wie im Zahlenfeld daneben stehen. **Stopp** bricht das Training ab.
+
+Rechts öffnest und schließt du mit **Einstellungen** die Trainingseinstellungen und mit **Datensatz** die rechte Sidebar. Daneben folgen vier Symbole: **Speichern** speichert das aktuelle Netz inklusive der Matrizen, mit **Datei öffnen** lädst du ein gespeichertes Netz. Dahinter liegen das Benutzerhandbuch und das Entwicklerhandbuch. Auf dem Handy und Tablet sind diese vier Punkte im Menü mit den drei Punkten.
+
+In den Einstellungen legst du fest, wie trainiert wird. 
 
 Es gibt 3 verschiedene **Lernverfahren** zur Auswahl - "Random", "Backpropagation" und "eigenes Verfahren". Eigenes Verfahren ist jedoch nur im Profimodus auswählbar. Die **Aktivierungsfunktion** skaliert den Output der Neuronen. Nur im Profimodus kann man eine eigene Aktivierungsfunktion eingeben. Da für Backpropagation auch die Ableitung der Aktivierungsfunktion benötigt wird, muss diese bei der eigenen Aktivierungsfunktion auch mit eingegeben werden. 
 
@@ -12,7 +16,7 @@ Es gibt 3 verschiedene **Lernverfahren** zur Auswahl - "Random", "Backpropagatio
 
 Ist der **Geschwindigkeit** Regler auf größer 0 eingestellt, läuft das Training verzögert ab und es werden Farben zur Animation und besserem Verständnis des Trainings eingesetzt.  Die Geschwindigkeit kann auch während des Trainings verändert werden und passt sich dann direkt an. 
 
-Ein gestartetes Training kann jederzeit mit dem Button **Training abbrechen** abgebrochen werden. Hierbei bleiben die durch das Training gesetzte Werte bestehen und werden nicht zurückgesetzt. Dies ermöglicht es, anfangs beispielsweise 20 Runden zu trainieren, sich die Gewichte anzugucken und die Tendenz in der sie sich entwickeln und anschließend einfach mit den neu gelernten Gewichten weiter zu trainieren.
+Ein gestartetes Training kann jederzeit mit dem Button **Stopp** abgebrochen werden. Hierbei bleiben die durch das Training gesetzte Werte bestehen und werden nicht zurückgesetzt. Dies ermöglicht es, anfangs beispielsweise 20 Runden zu trainieren, sich die Gewichte anzugucken und die Tendenz in der sie sich entwickeln und anschließend einfach mit den neu gelernten Gewichten weiter zu trainieren.
 
 #### Animationsfarben
 
